@@ -197,9 +197,13 @@ func (dw *dockerWatcher) handleEvent(ctx context.Context, msg events.Message) {
 	case "stop", "die", "kill":
 		r, ok := dw.routes.FindByContainerID(id)
 		if ok && (r.Running || r.IPAddress != "") {
-			r.Running = false
-			r.IPAddress = ""
-			dw.routes.Set(r.Host, &r)
+			stopped := &route{
+				ContainerID: r.ContainerID,
+				Host:        r.Host,
+				Port:        r.Port,
+				ScaleToZero: r.ScaleToZero,
+			}
+			dw.routes.Set(r.Host, stopped)
 			slog.Info("container stopped", "host", r.Host, "id", short)
 		}
 	case "destroy":

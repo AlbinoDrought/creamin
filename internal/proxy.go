@@ -4,8 +4,6 @@ import (
 	"fmt"
 	"net"
 	"net/http"
-	"net/http/httputil"
-	"net/url"
 )
 
 func proxyHandler(routes *routeTable, tracker *scaleTracker) http.Handler {
@@ -37,12 +35,7 @@ func proxyHandler(routes *routeTable, tracker *scaleTracker) http.Handler {
 			return
 		}
 
-		target := &url.URL{
-			Scheme: "http",
-			Host:   net.JoinHostPort(rt.IPAddress, rt.Port),
-		}
-		proxy := httputil.NewSingleHostReverseProxy(target)
-		proxy.ServeHTTP(w, r)
+		rt.Proxy().ServeHTTP(w, r)
 	})
 }
 

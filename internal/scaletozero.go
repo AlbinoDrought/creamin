@@ -67,7 +67,7 @@ func (st *scaleTracker) Touch(hostname string) {
 	st.lastSeen.Store(hostname, ts)
 }
 
-func (st *scaleTracker) WakeAndWait(ctx context.Context, r route) error {
+func (st *scaleTracker) WakeAndWait(ctx context.Context, r *route) error {
 	st.wakeMu.Lock()
 	if op, ok := st.waking[r.Host]; ok {
 		st.wakeMu.Unlock()
@@ -93,7 +93,7 @@ func (st *scaleTracker) WakeAndWait(ctx context.Context, r route) error {
 	return op.err
 }
 
-func (st *scaleTracker) doWake(ctx context.Context, r route) error {
+func (st *scaleTracker) doWake(ctx context.Context, r *route) error {
 	short := r.ContainerID
 	if len(short) > 12 {
 		short = short[:12]
@@ -178,9 +178,12 @@ func (st *scaleTracker) checkIdleContainers(ctx context.Context) {
 			continue
 		}
 
-		stopped := r
-		stopped.Running = false
-		stopped.IPAddress = ""
-		st.routes.Set(r.Host, &stopped)
+		stopped := &route{
+			ContainerID: r.ContainerID,
+			Host:        r.Host,
+			Port:        r.Port,
+			ScaleToZero: r.ScaleToZero,
+		}
+		st.routes.Set(r.Host, stopped)
 	}
 }
