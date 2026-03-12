@@ -1,0 +1,23 @@
+services:
+  ingress:
+    image: traefik:v3.3
+    network_mode: host
+    volumes:
+      - ../certs:/certs:ro
+      - ./traefik.yml:/etc/traefik/traefik.yml:ro
+      - ./dynamic:/etc/traefik/dynamic:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+
+  sample-container:
+    image: ghcr.io/albinodrought/creamy-videos
+    volumes:
+      - ../videos:/videos
+    environment:
+      - CREAMY_APP_URL=https://creamy-videos.example.localhost
+      - CREAMY_VIDEO_DIR=/videos
+      - CREAMY_HTTP_PORT=80
+    labels:
+      - 'traefik.enable=true'
+      - 'traefik.http.routers.sample-container.rule=Host(`creamy-videos.example.localhost`)'
+      - 'traefik.http.routers.sample-container.tls=true'
+      - 'traefik.http.services.sample-container.loadbalancer.server.port=80'

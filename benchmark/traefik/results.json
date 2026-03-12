@@ -1,0 +1,14 @@
+{
+	"transactions":			       24404,
+	"availability":			      100.00,
+	"elapsed_time":			       60.49,
+	"data_transferred":		      498.66,
+	"response_time":		        0.06,
+	"transaction_rate":		      403.44,
+	"throughput":			        8.24,
+	"concurrency":			       24.91,
+	"successful_transactions":	       24404,
+	"failed_transactions":		           0,
+	"longest_transaction":		        0.18,
+	"shortest_transaction":		        0.04
+}

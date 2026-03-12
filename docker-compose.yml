@@ -2,7 +2,6 @@ services:
   ingress:
     build: .
     image: ghcr.io/albinodrought/creamin
-    restart: unless-stopped
     network_mode: host
     volumes:
       - ./certs:/certs:ro # dump all your TLS certs here, we'll use them automatically (filewatcher + refresh every 19h)
@@ -10,7 +9,6 @@ services:
 
   sample-container:
     image: ghcr.io/albinodrought/creamy-videos
-    restart: unless-stopped
     volumes:
       - ./videos:/videos
     environment:
